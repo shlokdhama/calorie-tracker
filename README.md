@@ -1,34 +1,22 @@
 # BULK nutrition tracker
 
-BULK is a personal calorie, macro, and weight tracker. It is available as a React app (`npm run dev`) and as a Streamlit app (`streamlit run streamlit_app.py`). The Streamlit version stores foods, weights, and targets in SQL.
+A local nutrition and weight tracker for recording food values you enter yourself. The app includes dated meal logs, calorie and macro progress, editable targets, a weight trend, and JSON/CSV backup tools. Food and weight data are saved in the browser's IndexedDB database and remain available in the same browser profile between visits.
 
-## Run Streamlit locally
+## Start on Windows
 
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
+Double-click `start-bulk.bat`. It installs Node dependencies if needed, starts the local app, and opens it in your browser at <http://localhost:5173/>. Keep the terminal window open while using the app; closing it stops the local server. Run the same file again to start it later.
 
-Without configuration, Streamlit uses a local SQLite file named `bulk.db`.
-
-## Deploy to Streamlit Community Cloud
-
-1. Go to <https://share.streamlit.io/> and sign in with the GitHub account that can access this repository.
-2. Create an app from `shlokdhama/calorie-tracker`, branch `master`, main file `streamlit_app.py`.
-3. Provision a hosted PostgreSQL database (for example, Supabase or Neon) and add its SQLAlchemy URL in the app's **Settings → Secrets**:
-
-   ```toml
-   [database]
-   url = "postgresql+psycopg://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
-   ```
-
-The URL is a credential. Keep it in Streamlit Secrets; never commit it to GitHub or enter it in chat. Streamlit Community Cloud does not guarantee persistence for local files, so configure the hosted database before using the deployed tracker for real entries. The app initializes its tables and default targets on first launch.
-
-## Build the React version
+To start it manually from PowerShell in this folder:
 
 ```powershell
 npm install
+npm run dev -- --host 127.0.0.1 --open
+```
+
+Use the app's JSON export periodically to keep a separate backup of your records.
+
+## Production build
+
+```powershell
 npm run build
 ```
