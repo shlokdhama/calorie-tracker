@@ -1,22 +1,34 @@
-# BULK
+# BULK nutrition tracker
 
-Personal nutrition and weight tracker. Food logs and weigh-ins are stored locally in the browser with IndexedDB.
+BULK is a personal calorie, macro, and weight tracker. It is available as a React app (`npm run dev`) and as a Streamlit app (`streamlit run streamlit_app.py`). The Streamlit version stores foods, weights, and targets in SQL.
 
-## Run on Windows
+## Run Streamlit locally
 
-Install Node.js, then double-click `start-bulk.bat`. Keep the opened terminal window running and visit <http://localhost:5173/>. Close the terminal to stop the development server.
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
 
-Alternatively, in PowerShell from this folder run:
+Without configuration, Streamlit uses a local SQLite file named `bulk.db`.
+
+## Deploy to Streamlit Community Cloud
+
+1. Go to <https://share.streamlit.io/> and sign in with the GitHub account that can access this repository.
+2. Create an app from `shlokdhama/calorie-tracker`, branch `master`, main file `streamlit_app.py`.
+3. Provision a hosted PostgreSQL database (for example, Supabase or Neon) and add its SQLAlchemy URL in the app's **Settings → Secrets**:
+
+   ```toml
+   [database]
+   url = "postgresql+psycopg://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+   ```
+
+The URL is a credential. Keep it in Streamlit Secrets; never commit it to GitHub or enter it in chat. Streamlit Community Cloud does not guarantee persistence for local files, so configure the hosted database before using the deployed tracker for real entries. The app initializes its tables and default targets on first launch.
+
+## Build the React version
 
 ```powershell
 npm install
-npm run dev -- --host 0.0.0.0
-```
-
-## Build
-
-```powershell
 npm run build
 ```
-
-The production files are written to `dist/`.

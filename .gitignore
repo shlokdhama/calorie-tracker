@@ -2,3 +2,7 @@ node_modules/
 dist/
 *.tsbuildinfo
 .env*
+bulk.db
+*.db-journal
+.streamlit/secrets.toml
+__pycache__/
